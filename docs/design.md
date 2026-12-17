@@ -56,6 +56,11 @@ service makes no promise that a client will recall context on every turn.
 Run one service process. The operator selects one storage implementation
 when starting it. The three routes below the storage contract are alternatives.
 
+![Portable Brain ranks search results separately from the store. The filesystem can run alone or with an optional Git wrapper.](https://github.com/user-attachments/assets/f28c0283-8266-46b7-8d51-464e0c1c5712)
+
+<details>
+<summary>View the editable architecture diagram</summary>
+
 ```mermaid
 flowchart TD
     C["MCP clients"] -->|Tool calls| S["Portable Brain"]
@@ -66,6 +71,8 @@ flowchart TD
     G -->|Delegates to| F
     P --> R["Other store"]
 ```
+
+</details>
 
 | Component | Owns | Depends on |
 | --- | --- | --- |
@@ -143,6 +150,11 @@ the filesystem result immediately and can attempt a commit in the background.
 The sequence shows one possible ordering. A read could also arrive before
 the commit attempt.
 
+![The filesystem saves v8, the optional Git commit fails, and the next read still returns v8.](https://github.com/user-attachments/assets/3cb2b5c0-e6e4-4499-82d4-47c02eb0fa69)
+
+<details>
+<summary>View the editable sequence diagram</summary>
+
 ```mermaid
 sequenceDiagram
     participant S as Portable Brain
@@ -160,6 +172,8 @@ sequenceDiagram
     F-->>W: Text at v8
     W-->>S: Text at v8
 ```
+
+</details>
 
 The wrapper owns Git configuration, any push policy and failures. Limit a
 commit to the affected paths, including both ends of a rename. Serialize
